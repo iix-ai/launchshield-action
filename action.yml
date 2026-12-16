@@ -1,0 +1,50 @@
+name: 'LaunchShield Pre-Launch Audit'
+description: 'Run 25 deterministic security, secret-leak, Stripe/Creem approval, EAA accessibility & AI GEO (/llms.txt) checks on every deploy.'
+author: 'iix-ai'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  url:
+    description: 'Public URL to audit (production or staging preview URL)'
+    required: true
+  min-score:
+    description: 'Minimum LaunchShield score (0-100) required to pass CI'
+    required: false
+    default: '70'
+  fail-on-secrets:
+    description: 'Fail the workflow if exposed .env, .git/HEAD, or client-side API secrets are detected'
+    required: false
+    default: 'true'
+  api-base:
+    description: 'LaunchShield API base URL'
+    required: false
+    default: 'https://audit.ii-x.com'
+
+outputs:
+  score:
+    description: 'LaunchShield audit score (0-100)'
+    value: ${{ steps.audit.outputs.score }}
+  grade:
+    description: 'Letter grade (A-F)'
+    value: ${{ steps.audit.outputs.grade }}
+  report-url:
+    description: 'Shareable LaunchShield report card URL'
+    value: ${{ steps.audit.outputs.report_url }}
+  failed-count:
+    description: 'Number of FAIL checks'
+    value: ${{ steps.audit.outputs.failed_count }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run LaunchShield 25-Point Audit
+      id: audit
+      shell: bash
+      env:
+        LS_URL: ${{ inputs.url }}
+        LS_MIN_SCORE: ${{ inputs.min-score }}
+        LS_FAIL_ON_SECRETS: ${{ inputs.fail-on-secrets }}
+        LS_API_BASE: ${{ inputs.api-base }}
+      run: python3 "${{ github.action_path }}/audit_action.py"
