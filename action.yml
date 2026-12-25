@@ -1,5 +1,5 @@
 name: 'LaunchShield Pre-Launch Audit'
-description: 'Run 25 deterministic security, secret-leak, Stripe/Creem approval, EAA accessibility & AI GEO (/llms.txt) checks on every deploy.'
+description: 'Run 25 deterministic security, secret-leak, Stripe/Creem, EAA accessibility & AI GEO checks on every deploy.'
 author: 'iix-ai'
 branding:
   icon: 'shield'
