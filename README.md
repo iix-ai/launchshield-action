@@ -1,5 +1,7 @@
 # LaunchShield GitHub Action
 
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-LaunchShield%20Audit-2ea44f?logo=github)](https://github.com/marketplace/actions/launchshield-pre-launch-audit)
+
 Run **25 deterministic pre-launch checks** on every deployment or pull request preview URL — zero LLM latency, zero API keys required for public scans.
 
 Catches issues before users, Stripe/Creem reviewers, or security scanners do:
